@@ -1,0 +1,6 @@
+s = input("Enter a sentence: ")
+
+words = s.split()
+rev = " ".join(words[::-1])
+
+print("Reversed Sentence:", rev)
