@@ -1,0 +1,134 @@
+Section A – Basic SELECT, WHERE, and ORDER BY
+Q1. Retrieve all employees from the Employee table.
+SELECT *
+FROM Employee;
+Q2. Display employee names and salaries of employees earning more than 30,000.
+SELECT emp_name, salary
+FROM Employee
+WHERE salary > 30000;
+Q3. Retrieve employees whose salary is between 25,000 and 50,000.
+SELECT *
+FROM Employee
+WHERE salary BETWEEN 25000 AND 50000;
+Q4. Display employees who belong to department 10, 20, or 30.
+SELECT *
+FROM Employee
+WHERE dept_id IN (10, 20, 30);
+Q5. Retrieve employees whose names start with the letter A.
+SELECT *
+FROM Employee
+WHERE emp_name LIKE 'A%';
+Q6. Find employees whose names end with the letter N.
+SELECT *
+FROM Employee
+WHERE emp_name LIKE '%N';
+Q7. Retrieve employees whose names contain the substring "an".
+SELECT *
+FROM Employee
+WHERE emp_name LIKE '%an%';
+Q8. Display employees whose email addresses are missing or NULL.
+SELECT *
+FROM Employee
+WHERE email IS NULL OR TRIM(email) = '';
+Q9. Retrieve employees whose salary is not equal to 40,000.
+SELECT *
+FROM Employee
+WHERE salary <> 40000;
+Q10. Display the top five highest-paid employees.
+SELECT *
+FROM Employee
+ORDER BY salary DESC
+LIMIT 5;
+Q11. Retrieve all employees ordered by salary descending and employee name ascending.
+SELECT *
+FROM Employee
+ORDER BY salary DESC, emp_name ASC;
+Q12. Display employees hired after January 1, 2024.
+SELECT *
+FROM Employee
+WHERE hire_date > '2024-01-01';
+Q13. Retrieve employees hired during the year 2025.
+SELECT *
+FROM Employee
+WHERE hire_date >= '2025-01-01'
+  AND hire_date < '2026-01-01';
+Q14. Find employees whose salary is greater than 40,000 and who belong to department 20.
+SELECT *
+FROM Employee
+WHERE salary > 40000 AND dept_id = 20;
+Q15. Retrieve employees who belong to department 10 or earn more than 60,000.
+SELECT *
+FROM Employee
+WHERE dept_id = 10 OR salary > 60000;
+Section B – Aggregate Functions and GROUP BY
+Q16. Find the total number of employees in the company.
+SELECT COUNT(*) AS total_employees
+FROM Employee;
+Q17. Calculate the average salary of all employees.
+SELECT AVG(salary) AS average_salary
+FROM Employee;
+Q18. Find the highest and lowest salaries in the Employee table.
+SELECT MAX(salary) AS highest_salary,
+       MIN(salary) AS lowest_salary
+FROM Employee;
+Q19. Calculate the total salary paid to employees in each department.
+SELECT dept_id, SUM(salary) AS total_salary
+FROM Employee
+GROUP BY dept_id;
+Q20. Display the number of employees in each department.
+SELECT dept_id, COUNT(*) AS employee_count
+FROM Employee
+GROUP BY dept_id;
+Q21. Find departments having more than five employees.
+SELECT dept_id, COUNT(*) AS employee_count
+FROM Employee
+GROUP BY dept_id
+HAVING COUNT(*) > 5;
+Q22. Display departments whose average salary is greater than 40,000.
+SELECT dept_id, AVG(salary) AS average_salary
+FROM Employee
+GROUP BY dept_id
+HAVING AVG(salary) > 40000;
+Q23. Find the department with the highest total salary expenditure.
+SELECT dept_id, SUM(salary) AS total_salary
+FROM Employee
+GROUP BY dept_id
+ORDER BY total_salary DESC
+LIMIT 1;
+Q24. Calculate the average salary of employees hired in each year.
+SELECT YEAR(hire_date) AS hire_year,
+       AVG(salary) AS average_salary
+FROM Employee
+GROUP BY YEAR(hire_date)
+ORDER BY hire_year;
+Q25. Find the number of employees earning more than 50,000 in each department.
+SELECT dept_id, COUNT(*) AS employees_above_50000
+FROM Employee
+WHERE salary > 50000
+GROUP BY dept_id;
+Q26. Display the minimum and maximum salary in each department.
+SELECT dept_id, MIN(salary) AS minimum_salary,
+       MAX(salary) AS maximum_salary
+FROM Employee
+GROUP BY dept_id;
+Q27. Find departments where the total salary is greater than 200,000.
+SELECT dept_id, SUM(salary) AS total_salary
+FROM Employee
+GROUP BY dept_id
+HAVING SUM(salary) > 200000;
+Q28. Retrieve departments where more than three employees earn above 30,000.
+SELECT dept_id, COUNT(*) AS employee_count
+FROM Employee
+WHERE salary > 30000
+GROUP BY dept_id
+HAVING COUNT(*) > 3;
+Q29. Calculate the number of unique employee salaries.
+SELECT COUNT(DISTINCT salary) AS unique_salary_count
+FROM Employee;
+Q30. Find the department having the second highest average salary.
+SELECT dept_id, AVG(salary) AS average_salary
+FROM Employee
+GROUP BY dept_id
+ORDER BY average_salary DESC
+LIMIT 1 OFFSET 1;
+
