@@ -1,0 +1,6 @@
+id = input("Enter Employee ID: ")
+
+if id == id[::-1]:
+    print("Palindrome")
+else:
+    print("Not a Palindrome")
